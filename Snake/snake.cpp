@@ -119,7 +119,6 @@ Snake::Snake()//蛇的初始位置，蛇的颜色
 	//snake_enter_dead_timer.set_wait_time(400);
 
 }
-Snake::~Snake() = default;
 
 
 //获取蛇头位置

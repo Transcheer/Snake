@@ -41,7 +41,7 @@ public:
 	Snake(POINT pos, int color, float speed);//蛇的初始位置，蛇的颜色
 
 	Snake(); //蛇的初始位置，蛇的颜色
-	~Snake();
+	~Snake() = default;
 
 	enum Direction
 	{

@@ -36,6 +36,8 @@ Scene* exit_scene = nullptr;
 
 SceneManage scene_manage;
 bool is_game_running = true;
+int score_snake_p1 = -1;
+int score_sanke_p2 = -1;
 int main()
 {
 	std::cout << WIN_WIDTH << "\n" << WIN_HEIGHT << "\n";

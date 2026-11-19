@@ -18,6 +18,8 @@ extern std::vector<Snake*> global_snake_list;
 extern Item* food;
 extern SceneManage scene_manage;
 
+extern int score_snake_p1;
+
 GameSingleScene::GameSingleScene() = default;
 GameSingleScene::~GameSingleScene() = default;
 
@@ -41,12 +43,21 @@ void GameSingleScene::on_enter()  //进入场景时初始化
 
 void GameSingleScene::on_update(int delta)  //数据更新
 {
-	food->on_update(delta);
 	if (global_snake_list.empty())
 		return;
+
+	food->on_update(delta);
 	global_snake_list.front()->on_update(delta);
-	//snake1->on_update(delta);
+	if (global_snake_list.front()->isSnakeAlive())
+	{
+		score_snake_p1 = global_snake_list.front()->getSnakeLenth();
+		scene_manage.switch_to(SceneManage::SceneType::Finish);
+	}
+
+
 	
+	//snake1->on_update(delta);
+
 }
 
 void GameSingleScene::on_draw()  //绘图

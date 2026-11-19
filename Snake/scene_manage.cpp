@@ -36,7 +36,7 @@ void SceneManage::switch_to(SceneType type)
 		std::cout << "(single)SWITCH_TO trigger!\n";
 		break;
 	case SceneType::Menu:
-		if (game_double_scene != nullptr)
+		if (menu_scene != nullptr)
 			set_current_scene(menu_scene);
 		std::cout << "(menu)SWITCH_TO trigger!\n";
 		break;
