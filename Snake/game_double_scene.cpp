@@ -20,7 +20,7 @@ void GameDoubleScene::on_enter()
 void GameDoubleScene::on_update(int delta)
 {
 	food->on_update(delta);
-	
+
 	for (auto snake : global_snake_list)
 	{
 		snake->on_update(delta);
@@ -39,7 +39,7 @@ void GameDoubleScene::on_draw()
 		line(i * GRID, WIN_HEIGHT_STATUS, i * GRID, WIN_HEIGHT);
 	}
 	food->on_draw();
-	
+
 	for (auto snake : global_snake_list)
 	{
 		snake->on_draw();
@@ -49,14 +49,14 @@ void GameDoubleScene::on_draw()
 
 void GameDoubleScene::on_input(ExMessage& msg)
 {
-	
+
 	for (auto snake : global_snake_list)
 	{
 		snake->on_input(msg);
 	}
 	if (msg.message == WM_KEYDOWN && msg.vkcode == VK_ESCAPE)
 	{
-		scene_manage.switch_to(SceneManage::SceneType::Menu);
+		scene_manage.request_switch(SceneManage::SceneType::Menu);
 	}
 }
 
@@ -67,4 +67,8 @@ void GameDoubleScene::on_exit()
 		delete snake;
 	}
 	global_snake_list.clear();
+	if (food != nullptr)
+	if (food != nullptr)
+		delete food;
+	food = nullptr;
 }

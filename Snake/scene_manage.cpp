@@ -1,5 +1,9 @@
 #include"scene_manage.h"
 #include<iostream>
+#include"game_double_scene.h"
+#include"game_single_scene.h"
+#include"menu_scene.h"
+#include"finish_scene.h"
 
 extern Scene* game_double_scene;
 extern Scene* game_single_scene;
@@ -8,61 +12,62 @@ extern Scene* menu_scene;
 extern Scene* exit_scene;
 
 //设置当前场景
-void SceneManage::set_current_scene(Scene* scene)
+void SceneManage::set_all_scenes()
 {
-	current_scene = scene;
-	scene->on_enter();
+	all_scenes[SceneType::Game_Double] = new GameDoubleScene();
+	all_scenes[SceneType::Game_Single] = new GameSingleScene();
+	all_scenes[SceneType::Menu] = new MenuScene(_T("resource/snake_menu_background.png"));
+	all_scenes[SceneType::Finish] = new FinishScene();
+
+	switch_to(SceneType::Menu);
 }
 
 //转换场景
 void SceneManage::switch_to(SceneType type)
 {
-	current_scene->on_exit();
-	switch (type)
-	{
-	case SceneType::Finish:
-		if (finish_scene != nullptr)
-			set_current_scene(finish_scene);
-		std::cout << "(finish)SWITCH_TO trigger!\n";
-		break;
-	case SceneType::Game_Double:
-		if (game_double_scene != nullptr)
-			set_current_scene(game_double_scene);
-		std::cout << "(double)SWITCH_TO trigger!\n";
-		break;
-	case SceneType::Game_Single:
-		if (game_single_scene != nullptr)
-			set_current_scene(game_single_scene);
-		std::cout << "(single)SWITCH_TO trigger!\n";
-		break;
-	case SceneType::Menu:
-		if (menu_scene != nullptr)
-			set_current_scene(menu_scene);
-		std::cout << "(menu)SWITCH_TO trigger!\n";
-		break;
-	case SceneType::Exit:
-		if (exit_scene != nullptr)
-			set_current_scene(exit_scene);
-		std::cout << "SWITCH_TO trigger!\n";
-		break;
-	default:
-		std::cout << "(default)SWITCH_TO trigger!\n";
-		break;
-	}
+	if (type >= Scene_Null || type < 0)
+		return;
+	if (current_scene_type == type)
+		return;
+	if (all_scenes[type] == nullptr)
+		return;
+	if (all_scenes[current_scene_type] != nullptr)
+		all_scenes[current_scene_type]->on_exit();
+	current_scene_type = type;
+	all_scenes[type]->on_enter();
 }
 
-//
+void SceneManage::request_switch(SceneType type)
+{
+	if (type == SceneType::Exit)
+	{
+		is_game_running = false;
+		return;
+	}
+	pending_scene_type = type;
+}
+
+void SceneManage::apply_pending_switch()
+{
+	if (pending_scene_type == Scene_Null)
+		return;
+	switch_to(pending_scene_type);
+	pending_scene_type = Scene_Null;
+}
+
+bool SceneManage::is_running()const { return this->is_game_running; }
+
 void SceneManage::on_update(int delta)
 {
-	current_scene->on_update(delta);
+	all_scenes[current_scene_type]->on_update(delta);
 }
 
 void SceneManage::on_draw()
 {
-	current_scene->on_draw();
+	all_scenes[current_scene_type]->on_draw();
 }
 
 void SceneManage::on_input(ExMessage& msg)
 {
-	current_scene->on_input(msg);
+	all_scenes[current_scene_type]->on_input(msg);
 }

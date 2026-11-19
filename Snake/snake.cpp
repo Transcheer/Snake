@@ -385,7 +385,7 @@ void Snake::updateSnakeMoveDirectionDeque(Direction dir)
 bool Snake::isCollisionWall()
 {
 	POINT head = getSnakeHeadPosition();
-	if (head.x <= 0 || head.x >= WIN_WIDTH_BOARD - 1 || head.y <= 0 || head.y >= WIN_HEIGHT_BOARD - 1)
+	if (head.x < 0 || head.x > WIN_WIDTH_BOARD - 1 || head.y < 0 || head.y > WIN_HEIGHT_BOARD - 1)
 	{
 		return true;
 	}

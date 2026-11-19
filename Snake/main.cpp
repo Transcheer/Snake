@@ -43,20 +43,20 @@ int main()
 	std::cout << WIN_WIDTH << "\n" << WIN_HEIGHT << "\n";
 	initgraph(WIN_WIDTH, WIN_HEIGHT);
 	//global_game_single_scene = new GameSingleScene();
-	menu_scene = new MenuScene(_T("resource/snake_menu_background.png"));
-	exit_scene = new ExitScene(_T("resource/snake_menu_background.png"));
-	game_single_scene = new GameSingleScene();
-	game_double_scene = new GameDoubleScene();
+	//menu_scene = new MenuScene(_T("resource/snake_menu_background.png"));
+	//exit_scene = new ExitScene(_T("resource/snake_menu_background.png"));
+	//game_single_scene = new GameSingleScene();
+	//game_double_scene = new GameDoubleScene();
 	//global_game_single_scene->on_enter();
 
-	scene_manage.set_current_scene(menu_scene);
+	scene_manage.set_all_scenes();
 
 	ExMessage msg;
 
 	int FPS = 60;
 
 	BeginBatchDraw();
-	while (is_game_running)
+	while (scene_manage.is_running())
 	{
 		DWORD frame_start_time = GetTickCount();
 		while (peekmessage(&msg))
@@ -65,6 +65,10 @@ int main()
 			scene_manage.on_input(msg);
 			//global_game_single_scene->on_input(msg);
 		}
+
+		scene_manage.apply_pending_switch();
+		if (!scene_manage.is_running())
+			break;
 		//逻辑处理
 		static DWORD last_tick_time = GetTickCount();
 		DWORD current_tick_time = GetTickCount();

@@ -29,7 +29,7 @@ void FinishScene::on_input(ExMessage& msg)
 void FinishScene::on_update(int delta)
 {
 	if(can_switch_next_scene)
-	scene_manage.switch_to(SceneManage::Menu);
+	scene_manage.request_switch(SceneManage::Menu);
 }
 void FinishScene::on_exit()
 {

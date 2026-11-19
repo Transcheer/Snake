@@ -48,10 +48,10 @@ void GameSingleScene::on_update(int delta)  //数据更新
 
 	food->on_update(delta);
 	global_snake_list.front()->on_update(delta);
-	if (global_snake_list.front()->isSnakeAlive())
+	if (!global_snake_list.front()->isSnakeAlive())
 	{
 		score_snake_p1 = global_snake_list.front()->getSnakeLenth();
-		scene_manage.switch_to(SceneManage::SceneType::Finish);
+		scene_manage.request_switch(SceneManage::SceneType::Finish);
 	}
 
 
@@ -86,6 +86,8 @@ void GameSingleScene::on_draw()  //绘图
 	//	line(0, i * GRID, WIN_WIDTH, i * GRID);
 	//}
 
+	if (global_snake_list.empty())
+		return;
 //绘制蛇的分数
 	static TCHAR str[64];
 	_stprintf_s(str, _T("Score:%d"), global_snake_list.front()->getSnakeLenth());
@@ -93,8 +95,7 @@ void GameSingleScene::on_draw()  //绘图
 	outtextxy(0, 0, str);
 
 	food->on_draw();
-	if (global_snake_list.empty())
-		return;
+	
 	global_snake_list.front()->on_draw();
 
 
@@ -109,7 +110,7 @@ void GameSingleScene::on_input(ExMessage& msg)  //处理输入
 	global_snake_list.front()->on_input(msg);
 	if (msg.message == WM_KEYDOWN && msg.vkcode == VK_ESCAPE)
 	{
-		scene_manage.switch_to(SceneManage::SceneType::Menu);
+		scene_manage.request_switch(SceneManage::SceneType::Menu);
 	}
 }
 

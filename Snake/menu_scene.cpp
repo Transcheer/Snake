@@ -55,11 +55,11 @@ void MenuScene::on_input(ExMessage& msg) //处理输入
 	bt_exit_game.on_input(msg);
 
 	if (bt_single_mode.is_clicked())
-		scene_manage.switch_to(bt_single_mode.next_scene_type());
+		scene_manage.request_switch(bt_single_mode.next_scene_type());
 	else if (bt_double_mode.is_clicked())
-		scene_manage.switch_to(bt_double_mode.next_scene_type());
+		scene_manage.request_switch(bt_double_mode.next_scene_type());
 	else if (bt_exit_game.is_clicked())
-		scene_manage.switch_to(bt_exit_game.next_scene_type());
+		scene_manage.request_switch(bt_exit_game.next_scene_type());
 }
 
 
