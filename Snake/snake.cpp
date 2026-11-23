@@ -259,13 +259,13 @@ void Snake::on_update(int delta)
 	}
 
 
-	static int pass_time = 0;
-	pass_time += delta;
-	if (pass_time >= 500)
-	{
-		std::cout << "sanke is " << (is_snake_alive ? "alive" : "dead") << "!!!\n";
-		pass_time = 0;
-	}
+	//static int pass_time = 0;
+	//pass_time += delta;
+	//if (pass_time >= 500)
+	//{
+	//	std::cout << "sanke is " << (is_snake_alive ? "alive" : "dead") << "!!!\n";
+	//	pass_time = 0;
+	//}
 
 }
 
