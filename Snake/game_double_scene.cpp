@@ -1,4 +1,4 @@
-#include"game_double_scene.h"
+﻿#include"game_double_scene.h"
 #include"scene_manage.h"
 #include"common.h"
 #include"snake.h"
@@ -9,25 +9,25 @@ extern Item* food;
 extern SceneManage scene_manage;
 
 extern int score_snake_p1;
-extern int score_sanke_p2;
+extern int score_snake_p2;
 
 GameDoubleScene::GameDoubleScene()
 {
 	game_double_timer.set_one_shot(true);
-	game_double_timer.set_wait_time(1000 * 5 *60);
+	game_double_timer.set_wait_time(1000 * 0.1 * 60);
 	game_double_timer.set_callback([&] {is_game_double_over = true; });
 }
 
 void GameDoubleScene::on_enter()
 {
-	game_double_timer.resume();
+	game_double_timer.resart();
 
-	score_sanke_p2 = -1;
+	score_snake_p2 = -1;
 	score_snake_p1 = -1;
 	setbkcolor(RGB(137, 207, 240));
 	setlinecolor(WHITE - 100);
-	global_snake_list.push_back(new Snake(POINT(WIN_WIDTH_BOARD / 4, WIN_HEIGHT_BOARD / 2), RED, 4));
-	global_snake_list.push_back(new Snake2P(POINT(WIN_WIDTH_BOARD - WIN_WIDTH_BOARD / 4, WIN_HEIGHT_BOARD / 2), GREEN, 4));
+	global_snake_list.push_back(new Snake(POINT(WIN_WIDTH_BOARD / 4, WIN_HEIGHT_BOARD / 2), RED, 6));
+	global_snake_list.push_back(new Snake2P(POINT(WIN_WIDTH_BOARD - WIN_WIDTH_BOARD / 4, WIN_HEIGHT_BOARD / 2), GREEN, 6));
 	food = new Item(Item::Food, 5, RGB(144, 238, 144));
 }
 
@@ -38,6 +38,10 @@ void GameDoubleScene::on_update(int delta)
 	for (auto snake : global_snake_list)
 	{
 		snake->on_update(delta);
+		if (!snake->isSnakeAlive())
+		{
+			
+		}
 	}
 	game_double_timer.on_update(delta);
 
@@ -45,6 +49,19 @@ void GameDoubleScene::on_update(int delta)
 	game_over_time_minutes = over_time / 1000 / 60;
 	game_over_timer_second = (over_time / 1000) % 60;
 	game_over_timer_minisecond = round(over_time % 1000 / 10.0);
+
+	if (global_snake_list.size() >= 2)
+	{
+		if (global_snake_list.front() != nullptr)
+			score_snake_p1 = global_snake_list.front()->getSnakeLenth();
+		if (global_snake_list[1] != nullptr)
+			score_snake_p2 = global_snake_list[1]->getSnakeLenth();
+	}
+
+
+
+	if (is_game_double_over)
+		scene_manage.request_switch(SceneManage::SceneType::Finish);
 }
 
 void GameDoubleScene::on_draw()
@@ -64,11 +81,31 @@ void GameDoubleScene::on_draw()
 		snake->on_draw();
 	}
 
-	settextstyle(24, 0, _T("微软雅黑"));
+	settextstyle(100, 0, _T("微软雅黑"), 0, 0, 0, true, false, false);
 	static TCHAR str[64];
 	_stprintf_s(str, _T("%2d:%2d:%2d"), game_over_time_minutes, game_over_timer_second, game_over_timer_minisecond);
-	settextcolor(RGB(211, 211, 211));
-	outtextxy(WIN_WIDTH / 4, 0, str);
+	settextcolor(RGB(211 + 20, 211 + 20, 211 + 20));
+	outtextxy(WIN_WIDTH * 0.3, 0, str);
+
+	settextstyle(30, 0, _T("IPix"));
+	static TCHAR str1[64];
+	static TCHAR str2[64];
+	_stprintf_s(str1, _T("Score: %d"), score_snake_p1);
+	_stprintf_s(str2, _T("Score: % d"), score_snake_p2);
+	if (global_snake_list.size() >= 2)
+	{
+		if (global_snake_list.front() != nullptr)
+		{
+			settextcolor(global_snake_list.front()->getSnakeColor());
+			outtextxy(0, WIN_HEIGHT_STATUS / 2, str1);
+		}
+
+		if (global_snake_list[1] != nullptr)
+		{
+			settextcolor(global_snake_list[1]->getSnakeColor());
+			outtextxy(WIN_WIDTH * 0.75, WIN_HEIGHT_STATUS / 2, str2);
+		}
+	}
 }
 
 void GameDoubleScene::on_input(ExMessage& msg)
@@ -89,7 +126,7 @@ void GameDoubleScene::on_exit()
 	if (global_snake_list.size() >= 2)
 	{
 		score_snake_p1 = global_snake_list.front()->getSnakeLenth();
-		score_sanke_p2 = global_snake_list[1]->getSnakeLenth();
+		score_snake_p2 = global_snake_list[1]->getSnakeLenth();
 	}
 	for (auto snake : global_snake_list)
 	{
@@ -100,4 +137,5 @@ void GameDoubleScene::on_exit()
 		if (food != nullptr)
 			delete food;
 	food = nullptr;
+	is_game_double_over = false;
 }

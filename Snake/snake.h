@@ -35,7 +35,7 @@ protected:
 	enum Direction;// 先声明一下
 	Direction snake_move_current_direction = Up; // 蛇移动方向，在构造函数里采用随机的方式进行赋值
 	std::deque<Direction> snake_move_direction_deque; // 方向队列 
-	const int snake_move_direction_deque_maxsize = 4;
+	const int snake_move_direction_deque_maxsize = 6;
 
 public:
 	Snake(POINT pos, int color, float speed);//蛇的初始位置，蛇的颜色
@@ -104,5 +104,6 @@ public:
 
 	//蛇进入死亡死亡状态
 	//void snakeEnterDead();
+	int getSnakeColor()const { return snake_color; }
 
 };

@@ -5,7 +5,7 @@
 extern SceneManage scene_manage;
 
 extern int score_snake_p1;
-extern int score_sanke_p2;
+extern int score_snake_p2;
 
 FinishScene::FinishScene(LPCTSTR bk_path)
 {
@@ -15,9 +15,9 @@ FinishScene::FinishScene(LPCTSTR bk_path)
 
 void FinishScene::on_enter()
 {
-	is_single_game = (score_snake_p1 > 0 && score_sanke_p2 < 0);
+	is_single_game = (score_snake_p1 > 0 && score_snake_p2 < 0);
 	finish_complete_timer.set_one_shot(true);
-	finish_complete_timer.set_wait_time((score_snake_p1 > score_sanke_p2 ? score_snake_p1 : score_sanke_p2) * p1_column_grow_speed + 5000);
+	finish_complete_timer.set_wait_time((score_snake_p1 > score_snake_p2 ? score_snake_p1 : score_snake_p2) * p1_column_grow_speed + 5000);
 
 
 	std::cout << "is_single_game:" << is_single_game << "\n";
@@ -60,6 +60,6 @@ void FinishScene::on_update(int delta)
 void FinishScene::on_exit()
 {
 	score_snake_p1 = -1;
-	score_sanke_p2 = -1;
+	score_snake_p2 = -1;
 	can_exit_finish_scene = false;
 }
