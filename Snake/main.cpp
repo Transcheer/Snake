@@ -1,4 +1,4 @@
-//头文件
+﻿//头文件
 #include<graphics.h>
 #include"game_single_scene.h"
 #include"snake.h"
@@ -42,6 +42,7 @@ int main()
 {
 	std::cout << WIN_WIDTH << "\n" << WIN_HEIGHT << "\n";
 	initgraph(WIN_WIDTH, WIN_HEIGHT);
+	settextstyle(24, 0, _T("微软雅黑"));
 	//global_game_single_scene = new GameSingleScene();
 	//menu_scene = new MenuScene(_T("resource/snake_menu_background.png"));
 	//exit_scene = new ExitScene(_T("resource/snake_menu_background.png"));
@@ -82,8 +83,10 @@ int main()
 
 		cleardevice();
 		//画面处理
+		//settextcolor(BLACK);
+		//setbkcolor(WHITE);
 		scene_manage.on_draw();
-		//global_game_single_scene->on_draw();
+		//outtextxy(0, 0, _T("测试"));
 		FlushBatchDraw();
 
 		//控制帧率

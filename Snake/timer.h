@@ -31,4 +31,6 @@ public:
 
 	void on_update(int delta);
 
+	int get_pass_time()const { return pass_time; }
+	int get_wait_time()const { return wait_time; }
 };

@@ -21,9 +21,6 @@ extern std::vector<Snake*> global_snake_list;
 //extern const int WIN_HEIGHT_BOARD; // 窗口高度  单位格子
 
 
-
-
-
 Snake::Snake(POINT pos, int color, float speed)//蛇的初始位置，蛇的颜色
 {
 	//初始化蛇的身体
@@ -54,7 +51,7 @@ Snake::Snake(POINT pos, int color, float speed)//蛇的初始位置，蛇的颜�
 			is_snake_Invincibility = false;
 		});
 	snake_Invincibility_timer.set_one_shot(false);
-	snake_Invincibility_timer.set_wait_time(3000);
+	snake_Invincibility_timer.set_wait_time(800);
 
 	//初始化蛇死亡计时器
 	//snake_enter_dead_timer.set_callback([&]() {
@@ -101,7 +98,7 @@ Snake::Snake()//蛇的初始位置，蛇的颜色
 			is_snake_Invincibility = false;
 		});
 	snake_Invincibility_timer.set_one_shot(false);
-	snake_Invincibility_timer.set_wait_time(3000);
+	snake_Invincibility_timer.set_wait_time(800);
 
 	//初始化蛇死亡计时器
 	//snake_enter_dead_timer.set_callback([&]() {

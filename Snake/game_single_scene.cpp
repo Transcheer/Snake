@@ -98,9 +98,6 @@ void GameSingleScene::on_draw()  //绘图
 	
 	global_snake_list.front()->on_draw();
 
-
-
-
 }
 
 void GameSingleScene::on_input(ExMessage& msg)  //处理输入
@@ -116,7 +113,8 @@ void GameSingleScene::on_input(ExMessage& msg)  //处理输入
 
 void GameSingleScene::on_exit()  // 退出场景时卸载
 {
-
+	if (!global_snake_list.empty())
+		score_snake_p1 = global_snake_list.front()->getSnakeLenth();
 	for (auto snake : global_snake_list)
 	{
 		delete snake;

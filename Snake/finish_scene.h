@@ -4,9 +4,18 @@
 class FinishScene :public Scene
 {
 private:
-	bool can_switch_next_scene = false;
+	float p1_column_grow_speed = 10; // p1sanke的柱状图增长速度
+	float p2_column_grow_spped = 0;  // p2sanke的
+
+	Timer finish_complete_timer; // 结束动画完成计时器
+
+	IMAGE finish_scene_background_image;
+	bool can_exit_finish_scene = false;  // 是否可以退出这个场景
+	bool is_background_img_loaded = false;
+	bool is_single_game = true;
 public:
-	FinishScene();
+	FinishScene() = default;
+	FinishScene(LPCTSTR bk_path);
 	~FinishScene() = default;
 
 	void on_enter(); //进入场景时初始化

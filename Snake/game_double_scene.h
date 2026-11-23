@@ -6,9 +6,13 @@
 class GameDoubleScene :public Scene
 {
 private:
-
+	Timer game_double_timer; // 双人游戏持续时间
+	bool is_game_double_over = false; // 游戏持续时间
+	int game_over_time_minutes = 0;
+	int game_over_timer_second = 0;
+	int game_over_timer_minisecond = 0;
 public:
-	GameDoubleScene() = default;
+	GameDoubleScene();
 	~GameDoubleScene() = default;
 	GameDoubleScene(const GameDoubleScene&) = delete;
 	GameDoubleScene& operator=(const GameDoubleScene&) = delete;
