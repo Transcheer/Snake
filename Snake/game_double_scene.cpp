@@ -14,7 +14,7 @@ extern int score_snake_p2;
 GameDoubleScene::GameDoubleScene()
 {
 	game_double_timer.set_one_shot(true);
-	game_double_timer.set_wait_time(1000 * 0.1 * 60);
+	game_double_timer.set_wait_time(1000 * 0.2 * 60);
 	game_double_timer.set_callback([&] {is_game_double_over = true; });
 }
 
@@ -26,8 +26,8 @@ void GameDoubleScene::on_enter()
 	score_snake_p1 = -1;
 	setbkcolor(RGB(137, 207, 240));
 	setlinecolor(WHITE - 100);
-	global_snake_list.push_back(new Snake(POINT(WIN_WIDTH_BOARD / 4, WIN_HEIGHT_BOARD / 2), RED, 6));
-	global_snake_list.push_back(new Snake2P(POINT(WIN_WIDTH_BOARD - WIN_WIDTH_BOARD / 4, WIN_HEIGHT_BOARD / 2), GREEN, 6));
+	global_snake_list.push_back(new Snake(POINT(WIN_WIDTH_BOARD / 4, WIN_HEIGHT_BOARD / 2), RED, 6, true));
+	global_snake_list.push_back(new Snake2P(POINT(WIN_WIDTH_BOARD - WIN_WIDTH_BOARD / 4, WIN_HEIGHT_BOARD / 2), GREEN, 6, true));
 	food = new Item(Item::Food, 5, RGB(144, 238, 144));
 }
 

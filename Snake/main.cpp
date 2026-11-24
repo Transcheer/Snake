@@ -42,6 +42,7 @@ int main()
 {
 	std::cout << WIN_WIDTH << "\n" << WIN_HEIGHT << "\n";
 	initgraph(WIN_WIDTH, WIN_HEIGHT);
+	setbkmode(TRANSPARENT);
 	settextstyle(24, 0, _T("微软雅黑"));
 	//global_game_single_scene = new GameSingleScene();
 	//menu_scene = new MenuScene(_T("resource/snake_menu_background.png"));

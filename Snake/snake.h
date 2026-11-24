@@ -17,12 +17,11 @@ class Snake
 {
 protected:
 	std::deque<POINT> snake_body;//蛇的身体
+	POINT snake_init_pos;  // 蛇的初始位置
 
 	int snake_color = RED;//蛇的颜色，默认RED；
 
 	bool is_snake_alive = true;//蛇的存活状态，默认蛇活着
-	//bool is_snake_in_dead = false; // 蛇是否处在即将死亡的状态
-	//Timer snake_enter_dead_timer; // 蛇死亡计时器
 
 	Timer snake_Invincibility_timer;//蛇出生无敌时间的计时器
 	bool is_snake_Invincibility = true;//蛇是否无敌
@@ -37,11 +36,16 @@ protected:
 	std::deque<Direction> snake_move_direction_deque; // 方向队列 
 	const int snake_move_direction_deque_maxsize = 6;
 
+	Timer snake_revive_timer;  // 蛇复活计时器
+	bool can_snake_revive = false;  // 蛇是否可以复活，为true则重置蛇的状态
+	bool enable_start_snake_revive_timer = false;  // 是否可以启用蛇复活计时器
 public:
-	Snake(POINT pos, int color, float speed);//蛇的初始位置，蛇的颜色
+	Snake(POINT pos, int color, float speed, bool enable_revive);//蛇的初始位置，蛇的颜色
 
-	Snake(); //蛇的初始位置，蛇的颜色
+	Snake() = default; //蛇的初始位置，蛇的颜色
 	~Snake() = default;
+
+	void restartSnakeStatus(); // 重置蛇的状态
 
 	enum Direction
 	{

@@ -21,12 +21,13 @@ extern std::vector<Snake*> global_snake_list;
 //extern const int WIN_HEIGHT_BOARD; // 窗口高度  单位格子
 
 
-Snake::Snake(POINT pos, int color, float speed)//蛇的初始位置，蛇的颜色
+Snake::Snake(POINT pos, int color, float speed, bool enable_revive)//蛇的初始位置，蛇的颜色
 {
 	//初始化蛇的身体
+	snake_init_pos = pos;
 	for (int i = 0; i < 3; i++)
 	{
-		snake_body.push_back(POINT(pos.x, pos.y - i));
+		snake_body.push_back(POINT(snake_init_pos.x, snake_init_pos.y - i));
 	}
 
 
@@ -45,6 +46,8 @@ Snake::Snake(POINT pos, int color, float speed)//蛇的初始位置，蛇的颜�
 	//初始化蛇的移动方向
 	snake_move_current_direction = Up;
 
+	this->enable_start_snake_revive_timer = enable_revive;
+
 	//初始化蛇无敌时间计时器
 	snake_Invincibility_timer.set_callback([&]()
 		{
@@ -53,70 +56,28 @@ Snake::Snake(POINT pos, int color, float speed)//蛇的初始位置，蛇的颜�
 	snake_Invincibility_timer.set_one_shot(false);
 	snake_Invincibility_timer.set_wait_time(800);
 
-	//初始化蛇死亡计时器
-	//snake_enter_dead_timer.set_callback([&]() {
-	//	//std::cout << "snake_enter_dead_timer trigger!!!\n";
-	//	is_snake_in_dead = false;
-	//	if (isShouldSnakeDead())
-	//	{
-	//		is_snake_alive = false;
-	//		return;
-	//		//std::cout << "snake is " << (is_snake_alive ? "alive" : "dead") << "!!!\n";
-	//	}
-	//	is_snake_alive = true;
-	//	});
-	//snake_enter_dead_timer.set_one_shot(false);
-	//snake_enter_dead_timer.set_wait_time(400);
-
+	snake_revive_timer.set_callback([&] {can_snake_revive = true; });
+	snake_revive_timer.set_one_shot(false);
+	snake_revive_timer.set_wait_time(3000);
+	snake_revive_timer.pause();
 }
-
-Snake::Snake()//蛇的初始位置，蛇的颜色
+void Snake::restartSnakeStatus()
 {
-	POINT pos = POINT(WIN_HEIGHT_BOARD / 2, WIN_WIDTH_BOARD / 4);
 	//初始化蛇的身体
+	snake_body.clear();
 	for (int i = 0; i < 3; i++)
 	{
-		snake_body.push_back(POINT(pos.x, pos.y - i));
+		snake_body.push_back(POINT(snake_init_pos.x, snake_init_pos.y - i));
 	}
-
-
-	//初始化蛇的颜色
-	snake_color = RED;
-
-	//初始化蛇的存活状态
 	is_snake_alive = true;
-
-	//初始化蛇的移动速度
-	snake_speed = 8;
-
-	//初始化蛇的移动方向
+	is_snake_Invincibility = true;
+	is_snake_accelerate = false;
+	snake_move_timer = 0;
+	snake_move_direction_deque.clear();
 	snake_move_current_direction = Up;
-
-	//初始化蛇无敌时间计时器
-	snake_Invincibility_timer.set_callback([&]()
-		{
-			is_snake_Invincibility = false;
-		});
-	snake_Invincibility_timer.set_one_shot(false);
-	snake_Invincibility_timer.set_wait_time(800);
-
-	//初始化蛇死亡计时器
-	//snake_enter_dead_timer.set_callback([&]() {
-	//	//std::cout << "snake_enter_dead_timer trigger!!!\n";
-	//	is_snake_in_dead = false;
-	//	if (isShouldSnakeDead())
-	//	{
-	//		is_snake_alive = false;
-	//		return;
-	//		//std::cout << "snake is " << (is_snake_alive ? "alive" : "dead") << "!!!\n";
-	//	}
-	//	is_snake_alive = true;		
-	//	});
-	//snake_enter_dead_timer.set_one_shot(false);
-	//snake_enter_dead_timer.set_wait_time(400);
-
+	snake_Invincibility_timer.resart();
+	snake_revive_timer.pause();
 }
-
 
 //获取蛇头位置
 POINT Snake::getSnakeHeadPosition()
@@ -175,6 +136,7 @@ void Snake::snakeAddBody()
 	}
 }
 
+
 void Snake::snakeCutBody()
 {
 	snake_body.pop_back();
@@ -211,28 +173,6 @@ void Snake::snakeMove(int delta)
 //数据更新
 void Snake::on_update(int delta)
 {
-	//float current_speed = is_snake_accelerate ? snake_speed * 2.5f : snake_speed;
-	//float move_interval = 1000.0f / current_speed;
-
-	//// 只在速度变化时输出
-	//static float last_interval = 0;
-	//if (abs(move_interval - last_interval) > 1.0f)
-	//{
-	//	std::cout << "Speed: " << current_speed
-	//		<< ", Interval: " << move_interval << "ms\n";
-	//	last_interval = move_interval;
-	//}
-
-
-	//if (isShouldSnakeDead())
-	//{
-
-	//	std::cout << "丸蛋惹，要死了喵！	current time: " << GetTickCount() << "\n";
-	//}
-
-	//snake_enter_dead_timer.on_update(delta);
-	snake_Invincibility_timer.on_update(delta);
-
 	if (!is_snake_Invincibility)
 		//if (!is_snake_in_dead)
 	{
@@ -241,6 +181,7 @@ void Snake::on_update(int delta)
 		{
 			//snakeEnterDead();
 			is_snake_alive = false;
+			snake_revive_timer.resume();
 		}
 
 	}
@@ -257,16 +198,14 @@ void Snake::on_update(int delta)
 		//移动
 		snakeMove(delta);
 	}
-
-
-	//static int pass_time = 0;
-	//pass_time += delta;
-	//if (pass_time >= 500)
-	//{
-	//	std::cout << "sanke is " << (is_snake_alive ? "alive" : "dead") << "!!!\n";
-	//	pass_time = 0;
-	//}
-
+	snake_Invincibility_timer.on_update(delta);
+	if (enable_start_snake_revive_timer)
+		snake_revive_timer.on_update(delta);
+	if (can_snake_revive)
+	{
+		restartSnakeStatus();
+		can_snake_revive = false;
+	}
 }
 
 //绘制蛇
@@ -291,6 +230,8 @@ void Snake::on_draw()
 //处理输入
 void Snake::on_input(const ExMessage& msg)
 {
+	if (!is_snake_alive)
+		return;
 	Direction last_dir = snake_move_current_direction;
 	if (msg.message == WM_KEYDOWN)
 	{

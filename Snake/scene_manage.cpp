@@ -17,7 +17,7 @@ void SceneManage::set_all_scenes()
 	all_scenes[SceneType::Game_Double] = new GameDoubleScene();
 	all_scenes[SceneType::Game_Single] = new GameSingleScene();
 	all_scenes[SceneType::Menu] = new MenuScene(_T("resource/snake_menu_background.png"));
-	all_scenes[SceneType::Finish] = new FinishScene();
+	all_scenes[SceneType::Finish] = new FinishScene(_T("resource/snake_menu_background.png"));
 
 	switch_to(SceneType::Menu);
 }
