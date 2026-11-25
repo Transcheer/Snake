@@ -142,32 +142,35 @@ void Snake::snakeCutBody()
 	snake_body.pop_back();
 }
 
+
+float Snake::getMoveIntervalMs() const
+{
+	float speed = is_snake_accelerate ? (snake_speed * 2.5) : snake_speed;
+	return (speed > 0.0f) ? (1000.0f / snake_speed) : 1000.0f;
+}
+float Snake::getMoveProgressRate() const
+{
+	float t = snake_move_timer / getMoveIntervalMs();
+	if (t < 0.0f) t = 0.0f;
+	if (t > 1.0f)t = 1.0f;
+	return t;
+}
 //蛇移动
 void Snake::snakeMove(int delta)
 {
 	snake_move_timer += delta;
-
-	if (is_snake_accelerate)
+	float interval = getMoveIntervalMs();
+	if (snake_move_timer >= interval)
 	{
-		if (snake_move_timer >= 1 / (snake_speed * 2.5 / 1000))
-		{
-
-			snakeAddBody();
+		snakeAddBody();
+		if (is_grow_pending)
+			is_grow_pending = false;
+		else
 			snakeCutBody();
-			snake_move_timer = 0;
-		}
-	}
-	else
-	{
-		if (snake_move_timer >= 1.0 / (snake_speed / 1000))
-		{
 
-			snakeAddBody();
-			snakeCutBody();
-			snake_move_timer = 0;
-		}
+		snake_move_timer = 0;
 	}
-
+	
 }
 
 //数据更新
@@ -193,7 +196,7 @@ void Snake::on_update(int delta)
 		{
 			int beColliFood = food->getBeCollisionItemIndex(this);
 			food->deleteItem(beColliFood);
-			snakeAddBody();
+			is_grow_pending = true;
 		}
 		//移动
 		snakeMove(delta);
@@ -206,6 +209,7 @@ void Snake::on_update(int delta)
 		restartSnakeStatus();
 		can_snake_revive = false;
 	}
+	std::cout << "is_snake_acc::" << is_snake_accelerate << std::endl;
 }
 
 //绘制蛇
@@ -235,6 +239,10 @@ void Snake::on_input(const ExMessage& msg)
 	Direction last_dir = snake_move_current_direction;
 	if (msg.message == WM_KEYDOWN)
 	{
+		if (msg.vkcode == 0x4A)
+		{
+			is_snake_accelerate = true;
+		}
 		switch (msg.vkcode)
 		{
 		case 0x41://'A'
@@ -252,12 +260,8 @@ void Snake::on_input(const ExMessage& msg)
 		case 0x53://'S' 
 			last_dir = Down;
 			break;
-
-		case 0x4A://'J'
-			is_snake_accelerate = true;
-			break;
 		default:
-
+			return;
 			break;
 		}
 		if (canChangeDirection(last_dir))
@@ -312,6 +316,10 @@ bool Snake::canChangeDirection(Direction next_dir)
 //更新方向队列
 void Snake::updateSnakeMoveDirectionDeque(Direction dir)
 {
+	if (!snake_move_direction_deque.empty())
+		if (snake_move_direction_deque.back() == dir)
+			return;
+
 	snake_move_direction_deque.push_back(dir);
 	if (snake_move_direction_deque.size() >= snake_move_direction_deque_maxsize)
 	{

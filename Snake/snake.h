@@ -17,6 +17,8 @@ class Snake
 {
 protected:
 	std::deque<POINT> snake_body;//蛇的身体
+	std::deque<POINT> snake_pre_body;  // 蛇上一步的身体
+	bool is_grow_pending = false; // 登记蛇变长
 	POINT snake_init_pos;  // 蛇的初始位置
 
 	int snake_color = RED;//蛇的颜色，默认RED；
@@ -68,6 +70,10 @@ public:
 
 	void snakeCutBody();
 
+	//走一格的时间间隔
+	float getMoveIntervalMs() const;
+	//当前格子内走过的比例
+	float getMoveProgressRate() const;
 	//蛇移动
 	void snakeMove(int delta);
 
