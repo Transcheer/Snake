@@ -41,19 +41,19 @@ void FinishScene::on_draw()
 	//	line(i * GRID / 6, 0, i * GRID / 6, WIN_HEIGHT);
 	//}
 
-	setfillcolor(RGB(255, 215, 0));
-	solidroundrect(0, WIN_HEIGHT - WIN_HEIGHT_STATUS * 1.8, WIN_WIDTH, WIN_HEIGHT + WIN_HEIGHT_STATUS, GRID * 2, GRID * 2);
+	//setfillcolor(RGB(255, 215, 0));
+	//solidroundrect(0, WIN_HEIGHT - WIN_HEIGHT_STATUS * 1.8, WIN_WIDTH, WIN_HEIGHT + WIN_HEIGHT_STATUS, GRID * 2, GRID * 2);
 
 	settextcolor(LIGHTBLUE);
 	settextstyle(60, 0, _T("微软雅黑"), 0, 0, 0, false, false, false);
 	static TCHAR str[64];
-	_stprintf_s(str, _T("1P: %d\n2P: %d"), score_snake_p1, score_snake_p2);
+	_stprintf_s(str, _T("1P: %d   2P: %d"), score_snake_p1, score_snake_p2);
 	outtextxy(0, 0, str);
 	if (can_exit_finish_scene)
 	{
-		outtextxy(WIN_WIDTH / 4 + 2, WIN_HEIGHT - WIN_HEIGHT_STATUS + 2, _T("按任意键继续"));
+		outtextxy(WIN_WIDTH / 3.5 + 2, WIN_HEIGHT - WIN_HEIGHT_STATUS + 2, _T("按任意键继续"));
 		settextcolor(LIGHTBLUE - 50);
-		outtextxy(WIN_WIDTH / 4, WIN_HEIGHT - WIN_HEIGHT_STATUS, _T("按任意键继续"));
+		outtextxy(WIN_WIDTH / 3.5, WIN_HEIGHT - WIN_HEIGHT_STATUS, _T("按任意键继续"));
 	}
 
 }

@@ -23,4 +23,6 @@ public:
 	void on_draw(); //绘图
 	void on_input(ExMessage& msg); //处理输入
 	void on_exit(); // 退出场景时卸载
+
+	void finish_colomn_draw();
 };
