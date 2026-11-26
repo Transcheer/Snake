@@ -6,6 +6,7 @@
 #include"timer.h"
 #include<Ctime>
 #include<random>
+#include<cmath>
 #include<iostream>
 
 
@@ -65,6 +66,7 @@ void Snake::restartSnakeStatus()
 {
 	//初始化蛇的身体
 	snake_body.clear();
+	snake_pre_body.clear();
 	for (int i = 0; i < 3; i++)
 	{
 		snake_body.push_back(POINT(snake_init_pos.x, snake_init_pos.y - i));
@@ -146,7 +148,7 @@ void Snake::snakeCutBody()
 float Snake::getMoveIntervalMs() const
 {
 	float speed = is_snake_accelerate ? (snake_speed * 2.5) : snake_speed;
-	return (speed > 0.0f) ? (1000.0f / snake_speed) : 1000.0f;
+	return (speed > 0.0f) ? (1000.0 / speed) : 1000.0;
 }
 float Snake::getMoveProgressRate() const
 {
@@ -160,8 +162,10 @@ void Snake::snakeMove(int delta)
 {
 	snake_move_timer += delta;
 	float interval = getMoveIntervalMs();
+	//std::cout << "interval::" << interval << std::endl;
 	if (snake_move_timer >= interval)
 	{
+		snake_pre_body = snake_body;
 		snakeAddBody();
 		if (is_grow_pending)
 			is_grow_pending = false;
@@ -170,7 +174,7 @@ void Snake::snakeMove(int delta)
 
 		snake_move_timer = 0;
 	}
-	
+
 }
 
 //数据更新
@@ -209,31 +213,57 @@ void Snake::on_update(int delta)
 		restartSnakeStatus();
 		can_snake_revive = false;
 	}
-	std::cout << "is_snake_acc::" << is_snake_accelerate << std::endl;
 }
 
 //绘制蛇
 void Snake::on_draw()
 {
-	//if (is_snake_alive)
-	{
-		setfillcolor(snake_color + 50);
+	if (snake_body.empty())
+		return;
 
-		POINT head = getSnakeHeadPosition();
-
-		for (POINT point : snake_body)
+	float t = getMoveProgressRate();
+	const int body_radius = GRID * 0.55;
+	//std::cout << "MoveProgressRate: " << t << std::endl;
+	auto interpolated_POINT = [&](size_t index)->POINT
 		{
-			solidroundrect(point.x * GRID, point.y * GRID + WIN_HEIGHT_STATUS, (point.x + 1) * GRID, (point.y + 1) * GRID + WIN_HEIGHT_STATUS, GRID * 0.1, GRID * 0.1);
-		}
-		setfillcolor(snake_color);
-		solidroundrect(head.x * GRID, head.y * GRID + WIN_HEIGHT_STATUS, (head.x + 1) * GRID, (head.y + 1) * GRID + WIN_HEIGHT_STATUS, GRID * 0.1, GRID * 0.1);
+			POINT cur = snake_body[index];
+			POINT pre = cur;
+			if (!snake_pre_body.empty())
+			{
+				pre = (index < snake_pre_body.size()) ? snake_pre_body[index] : snake_pre_body.back();
+			}
+			float gx = pre.x + (cur.x - pre.x) * t;
+			float gy = pre.y + (cur.y - pre.y) * t;
+
+			return POINT{ (long)lroundf(gx*GRID),(long)lroundf(gy*GRID) };
+		};
+
+	setfillcolor(snake_color + 50);
+	for (size_t i = snake_body.size(); i-- > 0; )
+	{
+		POINT point = interpolated_POINT(i);
+		solidroundrect(point.x, point.y + WIN_HEIGHT_STATUS, point.x +  GRID, point.y + GRID + WIN_HEIGHT_STATUS, GRID * 0.2, GRID * 0.2);
 	}
+	setfillcolor(snake_color);
+	POINT headpoint = interpolated_POINT(0);
+	solidroundrect(headpoint.x , headpoint.y  + WIN_HEIGHT_STATUS, headpoint.x + GRID, headpoint.y + GRID + WIN_HEIGHT_STATUS, GRID * 0.2, GRID * 0.2);
+	//setfillcolor(snake_color);
+	//POINT head = interpolated_center(0);
+	//solidroundrect(head.x, head.y, (head.x + 1) * GRID, (head.y + 1) * GRID + WIN_HEIGHT_STATUS, GRID * 0.2, GRID * 0.2);
+	//for (POINT point : snake_body)
+	//{
+	//	solidroundrect(point.x * GRID, point.y * GRID + WIN_HEIGHT_STATUS, (point.x + 1) * GRID, (point.y + 1) * GRID + WIN_HEIGHT_STATUS, GRID * 0.2, GRID * 0.2);
+	//}
+	//setfillcolor(snake_color);
+	//solidroundrect(head.x * GRID, head.y * GRID + WIN_HEIGHT_STATUS, (head.x + 1) * GRID, (head.y + 1) * GRID + WIN_HEIGHT_STATUS, GRID * 0.2, GRID * 0.2);
 
 }
 
 //处理输入
 void Snake::on_input(const ExMessage& msg)
 {
+	if (msg.message == WM_KEYDOWN)
+		std::cout << "vk=" << (int)msg.vkcode << "\n";
 	if (!is_snake_alive)
 		return;
 	Direction last_dir = snake_move_current_direction;

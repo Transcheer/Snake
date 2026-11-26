@@ -1,13 +1,20 @@
 #include"snake_2p.h"
+#include<iostream>
 class Item;
 extern Item* food;
 extern std::vector<Snake*> global_snake_list;
 
 void Snake2P::on_input(const ExMessage& msg)
 {
+	if (msg.message == WM_KEYDOWN)
+		std::cout << "vk=" << (int)msg.vkcode << "\n";
+	if (!is_snake_alive)
+		return;
 	Direction last_dir = snake_move_current_direction;
 	if (msg.message == WM_KEYDOWN)
 	{
+		if (msg.vkcode == 13)
+			is_snake_accelerate = true;
 		switch (msg.vkcode)
 		{
 		case VK_LEFT://'A'
@@ -26,11 +33,8 @@ void Snake2P::on_input(const ExMessage& msg)
 			last_dir = Down;
 			break;
 
-		case VK_NUMPAD0://'J'
-			is_snake_accelerate = true;
-			break;
 		default:
-
+			return;
 			break;
 		}
 		if (canChangeDirection(last_dir))
@@ -40,7 +44,7 @@ void Snake2P::on_input(const ExMessage& msg)
 	}
 	else if (msg.message == WM_KEYUP)
 	{
-		if (msg.vkcode == 0x4A)
+		if (msg.vkcode == 13)
 		{
 			is_snake_accelerate = false;
 		}
