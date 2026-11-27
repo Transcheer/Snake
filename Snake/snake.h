@@ -25,8 +25,8 @@ protected:
 
 	bool is_snake_alive = true;//蛇的存活状态，默认蛇活着
 
-	Timer snake_Invincibility_timer;//蛇出生无敌时间的计时器
-	bool is_snake_Invincibility = true;//蛇是否无敌
+	//Timer snake_Invincibility_timer;//蛇出生无敌时间的计时器
+	//bool is_snake_Invincibility = true;//蛇是否无敌
 
 	float snake_speed = 10; // 蛇移动的速度 grid/s
 	bool is_snake_accelerate = false;

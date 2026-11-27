@@ -55,7 +55,7 @@ int main()
 
 	ExMessage msg;
 
-	int FPS = 60;
+	int FPS = 120;
 
 	BeginBatchDraw();
 	while (scene_manage.is_running())

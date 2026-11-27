@@ -28,7 +28,7 @@ Snake::Snake(POINT pos, int color, float speed, bool enable_revive)//蛇的初�
 	snake_init_pos = pos;
 	for (int i = 0; i < 3; i++)
 	{
-		snake_body.push_back(POINT(snake_init_pos.x, snake_init_pos.y - i));
+		snake_body.push_back(POINT(snake_init_pos.x, snake_init_pos.y + i));
 	}
 
 
@@ -39,7 +39,7 @@ Snake::Snake(POINT pos, int color, float speed, bool enable_revive)//蛇的初�
 	is_snake_alive = true;
 
 	//初始化蛇的无敌状态
-	is_snake_Invincibility = true;
+	//is_snake_Invincibility = true;
 
 	//初始化蛇的移动速度
 	snake_speed = speed;
@@ -50,12 +50,12 @@ Snake::Snake(POINT pos, int color, float speed, bool enable_revive)//蛇的初�
 	this->enable_start_snake_revive_timer = enable_revive;
 
 	//初始化蛇无敌时间计时器
-	snake_Invincibility_timer.set_callback([&]()
-		{
-			is_snake_Invincibility = false;
-		});
-	snake_Invincibility_timer.set_one_shot(false);
-	snake_Invincibility_timer.set_wait_time(800);
+	//snake_Invincibility_timer.set_callback([&]()
+	//	{
+	//		is_snake_Invincibility = false;
+	//	});
+	//snake_Invincibility_timer.set_one_shot(false);
+	//snake_Invincibility_timer.set_wait_time(800);
 
 	snake_revive_timer.set_callback([&] {can_snake_revive = true; });
 	snake_revive_timer.set_one_shot(false);
@@ -69,15 +69,15 @@ void Snake::restartSnakeStatus()
 	snake_pre_body.clear();
 	for (int i = 0; i < 3; i++)
 	{
-		snake_body.push_back(POINT(snake_init_pos.x, snake_init_pos.y - i));
+		snake_body.push_back(POINT(snake_init_pos.x, snake_init_pos.y + i));
 	}
 	is_snake_alive = true;
-	is_snake_Invincibility = true;
+	//is_snake_Invincibility = true;
 	is_snake_accelerate = false;
 	snake_move_timer = 0;
 	snake_move_direction_deque.clear();
 	snake_move_current_direction = Up;
-	snake_Invincibility_timer.resart();
+	//snake_Invincibility_timer.resart();
 	snake_revive_timer.pause();
 }
 
@@ -172,7 +172,8 @@ void Snake::snakeMove(int delta)
 		else
 			snakeCutBody();
 
-		snake_move_timer = 0;
+		//snake_move_timer -= interval;   
+		 snake_move_timer = 0;
 	}
 
 }
@@ -180,18 +181,18 @@ void Snake::snakeMove(int delta)
 //数据更新
 void Snake::on_update(int delta)
 {
-	if (!is_snake_Invincibility)
-		//if (!is_snake_in_dead)
-	{
+	//if (!is_snake_Invincibility)
+	//	//if (!is_snake_in_dead)
+	//{
 		//死亡碰撞检测
-		if (isShouldSnakeDead(global_snake_list))
-		{
-			//snakeEnterDead();
-			is_snake_alive = false;
-			snake_revive_timer.resume();
-		}
-
+	if (isShouldSnakeDead(global_snake_list))
+	{
+		//snakeEnterDead();
+		is_snake_alive = false;
+		snake_revive_timer.resume();
 	}
+
+	//}
 
 	if (is_snake_alive)
 	{
@@ -205,7 +206,7 @@ void Snake::on_update(int delta)
 		//移动
 		snakeMove(delta);
 	}
-	snake_Invincibility_timer.on_update(delta);
+	//snake_Invincibility_timer.on_update(delta);
 	if (enable_start_snake_revive_timer)
 		snake_revive_timer.on_update(delta);
 	if (can_snake_revive)
@@ -222,7 +223,6 @@ void Snake::on_draw()
 		return;
 
 	float t = getMoveProgressRate();
-	const int body_radius = GRID * 0.55;
 	//std::cout << "MoveProgressRate: " << t << std::endl;
 	auto interpolated_POINT = [&](size_t index)->POINT
 		{
@@ -235,35 +235,32 @@ void Snake::on_draw()
 			float gx = pre.x + (cur.x - pre.x) * t;
 			float gy = pre.y + (cur.y - pre.y) * t;
 
-			return POINT{ (long)lroundf(gx*GRID),(long)lroundf(gy*GRID) };
+			return POINT{ (long)lroundf(gx * GRID),(long)lroundf(gy * GRID) };
 		};
-
 	setfillcolor(snake_color + 50);
 	for (size_t i = snake_body.size(); i-- > 0; )
 	{
 		POINT point = interpolated_POINT(i);
-		solidroundrect(point.x, point.y + WIN_HEIGHT_STATUS, point.x +  GRID, point.y + GRID + WIN_HEIGHT_STATUS, GRID * 0.2, GRID * 0.2);
+		solidroundrect(point.x, point.y + WIN_HEIGHT_STATUS, point.x + GRID, point.y + GRID + WIN_HEIGHT_STATUS, GRID * 0.25, GRID * 0.25);
 	}
 	setfillcolor(snake_color);
 	POINT headpoint = interpolated_POINT(0);
-	solidroundrect(headpoint.x , headpoint.y  + WIN_HEIGHT_STATUS, headpoint.x + GRID, headpoint.y + GRID + WIN_HEIGHT_STATUS, GRID * 0.2, GRID * 0.2);
+	solidroundrect(headpoint.x, headpoint.y + WIN_HEIGHT_STATUS, headpoint.x + GRID, headpoint.y + GRID + WIN_HEIGHT_STATUS, GRID * 0.25, GRID * 0.25);
+
 	//setfillcolor(snake_color);
-	//POINT head = interpolated_center(0);
-	//solidroundrect(head.x, head.y, (head.x + 1) * GRID, (head.y + 1) * GRID + WIN_HEIGHT_STATUS, GRID * 0.2, GRID * 0.2);
+	//POINT head = getSnakeHeadPosition();
 	//for (POINT point : snake_body)
 	//{
-	//	solidroundrect(point.x * GRID, point.y * GRID + WIN_HEIGHT_STATUS, (point.x + 1) * GRID, (point.y + 1) * GRID + WIN_HEIGHT_STATUS, GRID * 0.2, GRID * 0.2);
+	//	//solidroundrect(point.x, point.y, (point.x + 1) * GRID, (point.y + 1) * GRID + WIN_HEIGHT_STATUS, GRID * 0.2, GRID * 0.2);
 	//}
 	//setfillcolor(snake_color);
-	//solidroundrect(head.x * GRID, head.y * GRID + WIN_HEIGHT_STATUS, (head.x + 1) * GRID, (head.y + 1) * GRID + WIN_HEIGHT_STATUS, GRID * 0.2, GRID * 0.2);
+	//solidroundrect(head.x, head.y + WIN_HEIGHT_STATUS, (head.x + 1) * GRID, (head.y + 1) * GRID + WIN_HEIGHT_STATUS, GRID * 0.2, GRID * 0.2);
 
 }
 
 //处理输入
 void Snake::on_input(const ExMessage& msg)
 {
-	if (msg.message == WM_KEYDOWN)
-		std::cout << "vk=" << (int)msg.vkcode << "\n";
 	if (!is_snake_alive)
 		return;
 	Direction last_dir = snake_move_current_direction;

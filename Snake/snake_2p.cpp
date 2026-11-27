@@ -6,8 +6,6 @@ extern std::vector<Snake*> global_snake_list;
 
 void Snake2P::on_input(const ExMessage& msg)
 {
-	if (msg.message == WM_KEYDOWN)
-		std::cout << "vk=" << (int)msg.vkcode << "\n";
 	if (!is_snake_alive)
 		return;
 	Direction last_dir = snake_move_current_direction;
