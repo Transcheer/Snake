@@ -17,7 +17,7 @@
 class GameSingleScene:public Scene
 {
 private:
-	
+	int history_high_score = 0;
 
 public:
 

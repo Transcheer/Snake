@@ -1,5 +1,7 @@
 ﻿#include"finish_scene.h"
 #include"scene_manage.h"
+#include"common.h"
+#include<fstream>
 #include<iostream>
 
 extern SceneManage scene_manage;
@@ -9,6 +11,7 @@ extern int score_snake_p2;
 
 FinishScene::FinishScene(LPCTSTR bk_path)
 {
+	
 	loadimage(&finish_scene_background_image, bk_path, WIN_WIDTH, WIN_HEIGHT, true);
 	is_background_img_loaded = finish_scene_background_image.getwidth() > 0;
 
@@ -19,6 +22,23 @@ FinishScene::FinishScene(LPCTSTR bk_path)
 
 void FinishScene::on_enter()
 {
+	//存储
+	std::fstream f("score.dat", std::ios::in | std::ios::binary);
+	if (f.is_open())
+	{
+		std::cout << "File open successfully!\n";
+		int history_score;
+		f.read((char*)&history_score, sizeof(history_score));
+		//if (score_snake_p1 > history_score)
+		//	f.write((char*)&history_score, sizeof(history_score));
+		f.close();
+	}
+	else
+	{
+		std::cout << "File open failure!\n";
+	}
+
+
 	is_single_game = (score_snake_p1 > 0 && score_snake_p2 < 0);
 	finish_complete_timer.resart();
 	//std::cout << "is_single_game:" << is_single_game << "\n";

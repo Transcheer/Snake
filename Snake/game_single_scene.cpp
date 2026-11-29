@@ -4,6 +4,7 @@
 #include"game_single_scene.h"
 #include"scene_manage.h"
 #include"common.h"
+#include<fstream>
 #include<iostream>
 
 //extern const int WIN_HEIGHT_STATUS;   //窗口上方的状态栏的高度   单位像素
@@ -25,6 +26,13 @@ GameSingleScene::~GameSingleScene() = default;
 
 void GameSingleScene::on_enter()  //进入场景时初始化
 {
+	std::fstream f(SCORE_FILE_PATH, std::ios::in | std::ios::binary);
+	if (f.is_open())
+	{
+		f.read((char*)&history_high_score, sizeof(history_high_score));
+		f.close();
+	}
+
 	//initgraph(WIN_WIDTH, WIN_HEIGHT);
 	setbkcolor(RGB(137, 207, 240));
 	setlinecolor(WHITE - 100);
@@ -89,15 +97,19 @@ void GameSingleScene::on_draw()  //绘图
 	if (global_snake_list.empty())
 		return;
 //绘制蛇的分数
+	settextstyle(24, 0, _T("微软雅黑"));
 	static TCHAR str[64];
 	_stprintf_s(str, _T("Score:%d"), global_snake_list.front()->getSnakeLenth());
 	settextcolor(LIGHTBLUE);
-	outtextxy(0, 0, str);
+	outtextxy(0, WIN_HEIGHT_STATUS - 50, str);
+	settextstyle(20, 0, _T("微软雅黑"));
+	static TCHAR str1[64];
+	_stprintf_s(str1, _T("High Score:%d"), history_high_score);
+	settextcolor(LIGHTBLUE);
+	outtextxy(0, 0, str1);
 
-	food->on_draw();
-	
+	food->on_draw();	
 	global_snake_list.front()->on_draw();
-
 }
 
 void GameSingleScene::on_input(ExMessage& msg)  //处理输入

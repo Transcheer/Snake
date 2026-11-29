@@ -11,6 +11,7 @@
 #include<iostream>
 #include<vector>
 #include"common.h"
+//#pragma comment(linker, "/SUBSYSTEM:WINDOWS /ENTRY:mainCRTStartup")
 
 //全局变量
 //const int WIN_HEIGHT_STATUS = 150; //窗口上方的状态栏的高度   单位像素
