@@ -26,12 +26,11 @@ GameSingleScene::~GameSingleScene() = default;
 
 void GameSingleScene::on_enter()  //进入场景时初始化
 {
-	std::fstream f(SCORE_FILE_PATH, std::ios::in | std::ios::binary);
-	if (f.is_open())
-	{
-		f.read((char*)&history_high_score, sizeof(history_high_score));
-		f.close();
-	}
+	std::ifstream f(SCORE_FILE_PATH, std::ios::in | std::ios::binary);
+	if (!f.is_open())
+		std::cout << "File Open Failure\n";
+	f.read((char*)&history_high_score, sizeof(history_high_score));
+	f.close();
 
 	//initgraph(WIN_WIDTH, WIN_HEIGHT);
 	setbkcolor(RGB(137, 207, 240));
@@ -63,7 +62,7 @@ void GameSingleScene::on_update(int delta)  //数据更新
 	}
 
 
-	
+
 	//snake1->on_update(delta);
 
 }
@@ -96,19 +95,18 @@ void GameSingleScene::on_draw()  //绘图
 
 	if (global_snake_list.empty())
 		return;
-//绘制蛇的分数
+	//绘制蛇的分数
 	settextstyle(24, 0, _T("微软雅黑"));
 	static TCHAR str[64];
 	_stprintf_s(str, _T("Score:%d"), global_snake_list.front()->getSnakeLenth());
 	settextcolor(LIGHTBLUE);
 	outtextxy(0, WIN_HEIGHT_STATUS - 50, str);
-	settextstyle(20, 0, _T("微软雅黑"));
 	static TCHAR str1[64];
 	_stprintf_s(str1, _T("High Score:%d"), history_high_score);
 	settextcolor(LIGHTBLUE);
 	outtextxy(0, 0, str1);
 
-	food->on_draw();	
+	food->on_draw();
 	global_snake_list.front()->on_draw();
 }
 

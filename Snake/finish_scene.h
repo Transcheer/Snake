@@ -4,8 +4,12 @@
 class FinishScene :public Scene
 {
 private:
-	float p1_column_grow_speed = 10; // p1sanke的柱状图增长速度
-	float p2_column_grow_spped = 0;  // p2sanke的
+	//float p1_column_grow_speed = 10; // p1sanke的柱状图增长速度  像素/ms
+	//float p2_column_grow_spped = 10;  // p2sanke的
+	//int p1_column_length = 0;  // 单位像素
+	//int p2_column_length = 0;	//单位像素
+	//POINT p1_draw_position_POINT;	//单位GRID
+	//POINT p2_draw_position_POINT;
 
 	Timer finish_complete_timer; // 结束动画完成计时器
 

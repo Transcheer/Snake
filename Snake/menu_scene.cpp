@@ -21,9 +21,9 @@ void MenuScene::on_enter() //进入场景时初始化
 	bt_single_mode.initialize_button(RECT(left, 250, right, 250 + heigh), SceneManage::SceneType::Game_Single,
 		_T("resource/ui_start_idle.png"), _T("resource/ui_start_hovered.png"), _T("resource/ui_start_pushed.png"));
 	bt_double_mode.initialize_button(RECT(left, 250 + heigh + gap, right, 250 + heigh + gap + heigh), SceneManage::SceneType::Game_Double,
-		_T("resource/ui_start_idle.png"), _T("resource/ui_start_hovered.png"), _T("resource/ui_start_pushed.png"));
+		_T("resource/ui_double_idle.png"), _T("resource/ui_double_hovered.png"), _T("resource/ui_double_pushed.png"));
 	bt_exit_game.initialize_button(RECT(left, 250 + heigh + gap + heigh + gap, right, 250 + heigh + gap + heigh + gap + heigh), SceneManage::SceneType::Exit,
-		_T("resource/ui_start_idle.png"), _T("resource/ui_start_hovered.png"), _T("resource/ui_start_pushed.png"));
+		_T("resource/ui_exit_idle.png"), _T("resource/ui_exit_hovered.png"), _T("resource/ui_exit_pushed.png"));
 
 	bt_single_mode.reset();
 	bt_double_mode.reset();
@@ -130,9 +130,9 @@ bool Button::set_button_image(LPCTSTR idle_path, LPCTSTR hover_path, LPCTSTR pus
 	//loadimage(&button_image_hover, hover_path, (button_rect.right - button_rect.right), (button_rect.bottom - button_rect.top), true);
 	//loadimage(&button_image_push, push_path, (button_rect.right - button_rect.right), (button_rect.bottom - button_rect.top), true);
 
-	loadimage(&button_image_idle, idle_path);
-	loadimage(&button_image_hover, hover_path);
-	loadimage(&button_image_push, push_path);
+	loadimage(&button_image_idle, idle_path,192,75);
+	loadimage(&button_image_hover, hover_path,192,75);
+	loadimage(&button_image_push, push_path,192,75);
 	is_button_img_loaded = button_image_idle.getwidth() > 0
 		&& button_image_hover.getwidth() > 0
 		&& button_image_push.getwidth() > 0;
