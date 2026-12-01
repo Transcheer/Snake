@@ -12,7 +12,7 @@ private:
 	int game_over_timer_second = 0;
 	int game_over_timer_minisecond = 0;
 public:
-	GameDoubleScene();
+	GameDoubleScene(float game_time_mins);
 	~GameDoubleScene() = default;
 	GameDoubleScene(const GameDoubleScene&) = delete;
 	GameDoubleScene& operator=(const GameDoubleScene&) = delete;

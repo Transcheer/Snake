@@ -67,4 +67,6 @@ public:
 
 	POINT getItemIndexPosition(int index);
 
+	//通过坐标添加食物
+	//void addItemPosition(POINT& pos);
 };

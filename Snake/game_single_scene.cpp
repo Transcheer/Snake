@@ -123,6 +123,21 @@ void GameSingleScene::on_input(ExMessage& msg)  //处理输入
 
 void GameSingleScene::on_exit()  // 退出场景时卸载
 {
+	int high_score;
+	std::ifstream f(SCORE_FILE_PATH, std::ios::in | std::ios::binary);
+	if (!f.is_open())
+		std::cout << "File Open Failure\n";
+	f.read((char*)&high_score, sizeof(high_score));
+	f.close();
+	if (score_snake_p1 > high_score)
+	{
+		std::ofstream o(SCORE_FILE_PATH, std::ios::trunc | std::ios::binary);
+		if (!o.is_open())
+			std::cout << "of open failure\n";
+		o.write((char*)&score_snake_p1, sizeof(score_snake_p1));
+		o.close();
+	}
+
 	if (!global_snake_list.empty())
 		score_snake_p1 = global_snake_list.front()->getSnakeLenth();
 	for (auto snake : global_snake_list)

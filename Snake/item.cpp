@@ -126,18 +126,18 @@ void Item::resetItemColor(int color)
 //返回食物被吃的索引
 int Item::getBeCollisionItemIndex(Snake* snake)
 {
-	
+
+
+	POINT snake_head_pos = snake->getSnakeHeadPosition();
+	for (int i = 0; i < this->getItemCount(); i++)
 	{
-		POINT snake_head_pos = snake->getSnakeHeadPosition();
-		for (int i = 0; i < this->getItemCount(); i++)
+		POINT item_pos = this->getItemIndexPosition(i);
+		if (snake_head_pos.x == item_pos.x && snake_head_pos.y == item_pos.y)
 		{
-			POINT item_pos = this->getItemIndexPosition(i);
-			if (snake_head_pos.x == item_pos.x && snake_head_pos.y == item_pos.y)
-			{
-				return i;
-			}
+			return i;
 		}
 	}
+
 
 	return -1;
 }
@@ -217,3 +217,8 @@ POINT Item::getItemIndexPosition(int index)
 		return item_position_list[index];
 	return POINT(-1, -1);
 }
+
+//void Item::addItemPosition(POINT& pos)
+//{
+//	item_position_list.push_back(pos);
+//}

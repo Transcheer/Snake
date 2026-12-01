@@ -22,21 +22,21 @@ FinishScene::FinishScene(LPCTSTR bk_path)
 
 void FinishScene::on_enter()
 {
-	//存储
-	std::fstream f(SCORE_FILE_PATH, std::ios::in | std::ios::binary);
-	int history_score = 0;
-	if (!f.is_open())
-		std::cout << "File1 open failure!\n";
-	f.read((char*)&history_score, sizeof(history_score));
-	f.close();
-	f.open(SCORE_FILE_PATH, std::ios::out | std::ios::binary);
-	if (!f.is_open())
-		std::cout << "File2 open failure!\n";
-	if (score_snake_p1 > history_score)
-	{
-		f.write((char*)&score_snake_p1, sizeof(score_snake_p1));
-	}
-	f.close();
+	////存储
+	//std::fstream f(SCORE_FILE_PATH, std::ios::in | std::ios::binary);
+	//int history_score = 0;
+	//if (!f.is_open())
+	//	std::cout << "File1 open failure!\n";
+	//f.read((char*)&history_score, sizeof(history_score));
+	//f.close();
+	//f.open(SCORE_FILE_PATH, std::ios::out | std::ios::binary);
+	//if (!f.is_open())
+	//	std::cout << "File2 open failure!\n";
+	//if (score_snake_p1 > history_score)
+	//{
+	//	f.write((char*)&score_snake_p1, sizeof(score_snake_p1));
+	//}
+	//f.close();
 
 	is_single_game = (score_snake_p1 > 0 && score_snake_p2 < 0);
 	finish_complete_timer.resart();
@@ -83,6 +83,7 @@ void FinishScene::on_draw()
 
 	settextstyle(60, 0, _T("微软雅黑"), 0, 0, 0, false, false, false);
 	static TCHAR str[64];
+	static TCHAR str1[64];
 	static TCHAR str2[64];
 	if (is_single_game)
 	{
@@ -92,9 +93,12 @@ void FinishScene::on_draw()
 	}
 	else
 	{
-		_stprintf_s(str, _T("Player1:%d"), score_snake_p1);
+		_stprintf_s(str1, _T("Player1:%d"), score_snake_p1);
+		settextcolor(RED);
+		outtextxy(0, 0, str);
 		_stprintf_s(str2, _T("Player2:%d"), score_snake_p2);
-		
+		settextcolor(GREEN);
+		outtextxy(WIN_WIDTH/2, 0, str);
 	}
 
 

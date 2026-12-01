@@ -11,10 +11,10 @@ extern SceneManage scene_manage;
 extern int score_snake_p1;
 extern int score_snake_p2;
 
-GameDoubleScene::GameDoubleScene()
+GameDoubleScene::GameDoubleScene(float game_time_mins)
 {
 	game_double_timer.set_one_shot(true);
-	game_double_timer.set_wait_time(1000 * 5 * 60);
+	game_double_timer.set_wait_time(1000 * game_time_mins * 60);
 	game_double_timer.set_callback([&] {is_game_double_over = true; });
 }
 
@@ -38,10 +38,13 @@ void GameDoubleScene::on_update(int delta)
 	for (auto snake : global_snake_list)
 	{
 		snake->on_update(delta);
-		if (!snake->isSnakeAlive())
-		{
-			
-		}
+		//if (!snake->isSnakeAlive())
+		//{
+		//	for (auto snake_body : snake->getSnakeBodyPosition())
+		//	{
+		//		food->addItemPosition(snake_body);
+		//	}
+		//}
 	}
 	game_double_timer.on_update(delta);
 
@@ -57,8 +60,6 @@ void GameDoubleScene::on_update(int delta)
 		if (global_snake_list[1] != nullptr)
 			score_snake_p2 = global_snake_list[1]->getSnakeLenth();
 	}
-
-
 
 	if (is_game_double_over)
 		scene_manage.request_switch(SceneManage::SceneType::Finish);

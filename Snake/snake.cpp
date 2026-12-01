@@ -59,7 +59,7 @@ Snake::Snake(POINT pos, int color, float speed, bool enable_revive)//蛇的初�
 
 	snake_revive_timer.set_callback([&] {can_snake_revive = true; });
 	snake_revive_timer.set_one_shot(false);
-	snake_revive_timer.set_wait_time(3000);
+	snake_revive_timer.set_wait_time(1800);
 	snake_revive_timer.pause();
 }
 void Snake::restartSnakeStatus()
@@ -217,7 +217,8 @@ void Snake::on_update(int delta)
 
 //绘制蛇
 void Snake::on_draw()
-{
+{	
+
 	if (snake_body.empty())
 		return;
 
@@ -403,6 +404,8 @@ bool Snake::isCollosionSnake(std::vector<Snake*> snake_list)
 	{
 		if (snake != this)
 		{
+			if (!snake->isSnakeAlive())
+				continue;
 			for (int i = 0; i < snake->getSnakeLenth(); i++)
 			{
 				if (thishead.x == snake->getSnakeIndexBodyPosition(i).x && thishead.y == snake->getSnakeIndexBodyPosition(i).y)
@@ -474,6 +477,8 @@ bool Snake::isSnakeAlive()
 {
 	return is_snake_alive;
 }
+
+std::deque<POINT> Snake::getSnakeBodyPosition() { return snake_body; }
 
 //蛇进入死亡死亡状态
 //void Snake::snakeEnterDead()
