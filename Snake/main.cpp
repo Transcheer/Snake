@@ -10,6 +10,7 @@
 #include"timer.h"
 #include<vector>
 #include"common.h"
+#pragma comment(lib,"Winmm.lib")
 //#pragma comment(linker, "/SUBSYSTEM:WINDOWS /ENTRY:mainCRTStartup")
 std::vector<Snake*> global_snake_list;
 Item* food = nullptr;
@@ -23,14 +24,23 @@ SceneManage scene_manage;
 bool is_game_running = true;
 int score_snake_p1 = -1;
 int score_snake_p2 = -1;
+
+void load_audio_resources()
+{
+	mciSendString(_T("open resource/background_music.wav alias bgm_audio"), NULL, 0, NULL);
+	mciSendString(_T("open resource/button_click.wav alias button_audio"), NULL, 0, NULL);
+	mciSendString(_T("open resource/snake_eat_food.wav alias eat_audio"), NULL, 0, NULL);
+}
 int main()
 {
+	load_audio_resources();
 	initgraph(WIN_WIDTH, WIN_HEIGHT);
 	setbkmode(TRANSPARENT);
 	settextstyle(24, 0, _T("微软雅黑"));
 	scene_manage.set_all_scenes();
 	ExMessage msg;
 	int FPS = 120;
+	mciSendString(_T("play bgm_audio from 0"), NULL, 0, NULL);
 	BeginBatchDraw();
 	while (scene_manage.is_running())
 	{
@@ -47,7 +57,7 @@ int main()
 		DWORD current_tick_time = GetTickCount();
 		DWORD delta_tick = current_tick_time - last_tick_time;
 		//逻辑更新
-		scene_manage.on_update(delta_tick);		
+		scene_manage.on_update(delta_tick);
 		last_tick_time = current_tick_time;
 
 		cleardevice();

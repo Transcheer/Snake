@@ -81,6 +81,7 @@ void Button::on_input(const ExMessage& msg)
 	case WM_LBUTTONDOWN:
 		if (inside)
 			button_status = ButtonStatus::Push;
+		mciSendString(_T("play button_audio from 0"), NULL, 0, NULL);
 		break;
 	case WM_LBUTTONUP:
 		if (inside && button_status == ButtonStatus::Push)

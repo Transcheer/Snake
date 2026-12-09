@@ -53,7 +53,10 @@ void FinishScene::on_input(ExMessage& msg)
 {
 	if (can_exit_finish_scene)
 		if (msg.message == WM_KEYDOWN)
+		{
 			scene_manage.request_switch(SceneManage::Menu);
+			mciSendString(_T("play button_audio from 0"), NULL, 0, NULL);
+		}
 }
 void FinishScene::on_update(int delta)
 {

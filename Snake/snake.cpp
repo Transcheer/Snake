@@ -151,7 +151,6 @@ void Snake::on_update(int delta)
 		//死亡碰撞检测
 		if (isShouldSnakeDead(global_snake_list))
 		{
-			//snakeEnterDead();
 			is_snake_alive = false;
 			snake_revive_timer.resume();
 		}
@@ -161,6 +160,7 @@ void Snake::on_update(int delta)
 		//吃食物碰撞检测
 		if (isCollisionFood(food))
 		{
+			mciSendString(_T("play eat_audio from 0"), NULL, 0, NULL);
 			int beColliFood = food->getBeCollisionItemIndex(this);
 			food->deleteItem(beColliFood);
 			is_grow_pending = true;
@@ -322,6 +322,7 @@ bool Snake::isCollisionWall()
 	POINT head = getSnakeHeadPosition();
 	if (head.x < 0 || head.x > WIN_WIDTH_BOARD - 1 || head.y < 0 || head.y > WIN_HEIGHT_BOARD - 1)
 	{
+		mciSendString(_T("play eat_audio from 0"), NULL, 0, NULL);
 		return true;
 	}
 	return false;
@@ -334,6 +335,7 @@ bool Snake::isCollosionSnake(std::vector<Snake*> snake_list)
 	{
 		if (this->getSnakeIndexBodyPosition(i).x == thishead.x && this->getSnakeIndexBodyPosition(i).y == thishead.y)
 		{
+			mciSendString(_T("play eat_audio from 0"), NULL, 0, NULL);
 			return true;
 		}
 	}
@@ -347,6 +349,7 @@ bool Snake::isCollosionSnake(std::vector<Snake*> snake_list)
 			{
 				if (thishead.x == snake->getSnakeIndexBodyPosition(i).x && thishead.y == snake->getSnakeIndexBodyPosition(i).y)
 				{
+					mciSendString(_T("play eat_audio from 0"), NULL, 0, NULL);
 					return true;
 				}
 			}
