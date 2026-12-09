@@ -1,7 +1,6 @@
 #include"exit_scene.h"
 
 extern bool is_game_running;
-
 ExitScene::ExitScene(LPCTSTR exit_bk_path)
 {
 	if (!is_background_image_loaded)
@@ -20,7 +19,6 @@ void ExitScene::on_update(int delta)
 }
 void ExitScene::on_draw()
 {
-	//putimage(0, 0, &exit_background_image);
 	setbkcolor(WHITE);
 }
 void ExitScene::on_input(ExMessage& msg)

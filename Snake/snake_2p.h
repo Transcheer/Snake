@@ -1,6 +1,5 @@
 #pragma once
 #include"snake.h"
-
 class Snake2P :public Snake
 {
 public:

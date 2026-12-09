@@ -7,21 +7,9 @@
 #include<Ctime>
 #include<random>
 #include<cmath>
-#include<iostream>
-
-
 class Item;
 extern Item* food;
 extern std::vector<Snake*> global_snake_list;
-//extern std::vector<Snake*> global_snake_list;
-//extern const int WIN_HEIGHT_STATUS; //窗口上方的状态栏的高度   单位像素
-//extern const int WIN_WIDTH; // 窗口宽度  单位像素
-//extern const int WIN_HEIGHT; // 窗口高度  单位像素
-//extern const int GRID; //一个格子的大小  单位像素
-//extern const int WIN_WIDTH_BOARD; //窗口宽度  单位格子
-//extern const int WIN_HEIGHT_BOARD; // 窗口高度  单位格子
-
-
 Snake::Snake(POINT pos, int color, float speed, bool enable_revive)//蛇的初始位置，蛇的颜色
 {
 	//初始化蛇的身体
@@ -30,25 +18,17 @@ Snake::Snake(POINT pos, int color, float speed, bool enable_revive)//蛇的初�
 	{
 		snake_body.push_back(POINT(snake_init_pos.x, snake_init_pos.y + i));
 	}
-
-
 	//初始化蛇的颜色
 	snake_color = color;
-
 	//初始化蛇的存活状态
 	is_snake_alive = true;
-
 	//初始化蛇的无敌状态
 	is_snake_Invincibility = true;
-
 	//初始化蛇的移动速度
 	snake_speed = speed;
-
 	//初始化蛇的移动方向
 	snake_move_current_direction = Up;
-
 	this->enable_start_snake_revive_timer = enable_revive;
-
 	//初始化蛇无敌时间计时器
 	snake_Invincibility_timer.set_callback([&]()
 		{
@@ -80,41 +60,34 @@ void Snake::restartSnakeStatus()
 	snake_Invincibility_timer.resume();
 	snake_revive_timer.pause();
 }
-
 //获取蛇头位置
 POINT Snake::getSnakeHeadPosition()
 {
 	return this->snake_body[0];
 }
-
 //获取蛇身体的长度
 int Snake::getSnakeLenth()
 {
 	return snake_body.size();
 }
-
 POINT Snake::getSnakeIndexBodyPosition(int index)
 {
 	return snake_body[index];
 }
-
 //改变蛇的颜色
 void Snake::changeSnakeColor(int color)//RGB(x,y,z)
 {
 	this->snake_color = color;
 }
-
 //蛇的身体变长+1
 void Snake::snakeAddBody()
 {
 	POINT head = getSnakeHeadPosition();
-
 	if (!snake_move_direction_deque.empty())
 	{
 		snake_move_current_direction = snake_move_direction_deque.front();
 		snake_move_direction_deque.pop_front();
 	}
-
 	switch (snake_move_current_direction)
 	{
 	case Up:
@@ -137,14 +110,10 @@ void Snake::snakeAddBody()
 		break;
 	}
 }
-
-
 void Snake::snakeCutBody()
 {
 	snake_body.pop_back();
 }
-
-
 float Snake::getMoveIntervalMs() const
 {
 	float speed = is_snake_accelerate ? (snake_speed * 2.5) : snake_speed;
@@ -162,7 +131,6 @@ void Snake::snakeMove(int delta)
 {
 	snake_move_timer += delta;
 	float interval = getMoveIntervalMs();
-	//std::cout << "interval::" << interval << std::endl;
 	if (snake_move_timer >= interval)
 	{
 		snake_pre_body = snake_body;
@@ -171,13 +139,10 @@ void Snake::snakeMove(int delta)
 			is_grow_pending = false;
 		else
 			snakeCutBody();
-
-		//snake_move_timer -= interval;   
 		snake_move_timer = 0;
 	}
 
 }
-
 //数据更新
 void Snake::on_update(int delta)
 {
@@ -191,8 +156,6 @@ void Snake::on_update(int delta)
 			snake_revive_timer.resume();
 		}
 	}
-	//}
-
 	if (is_snake_alive)
 	{
 		//吃食物碰撞检测
@@ -214,14 +177,11 @@ void Snake::on_update(int delta)
 		can_snake_revive = false;
 	}
 }
-
 //绘制蛇
 void Snake::on_draw()
 {	
-
 	if (snake_body.empty())
 		return;
-
 	float t = getMoveProgressRate();
 	auto interpolated_POINT = [&](size_t index)->POINT
 		{
@@ -233,7 +193,6 @@ void Snake::on_draw()
 			}
 			float gx = pre.x + (cur.x - pre.x) * t;
 			float gy = pre.y + (cur.y - pre.y) * t;
-
 			return POINT{ (long)lroundf(gx * GRID),(long)lroundf(gy * GRID) };
 		};
 	auto get_per_dir = [&](size_t index) ->POINT
@@ -261,27 +220,11 @@ void Snake::on_draw()
 	{
 		POINT point = interpolated_POINT(i);
 		solidroundrect(point.x, point.y + WIN_HEIGHT_STATUS, point.x + GRID, point.y + GRID + WIN_HEIGHT_STATUS, GRID * 0.15, GRID * 0.15);
-		//solidroundrect(point.x - H, point.y - H + WIN_HEIGHT_STATUS,
-		//	point.x - H + D, point.y - H + D + WIN_HEIGHT_STATUS,
-		//	D * 0.25, D * 0.25);
 	}
 	setfillcolor(snake_color);
 	POINT point = interpolated_POINT(0);
 	solidroundrect(point.x, point.y + WIN_HEIGHT_STATUS, point.x + GRID, point.y + GRID + WIN_HEIGHT_STATUS, GRID * 0.15, GRID * 0.15);
-	//solidroundrect(point.x - H, point.y - H + WIN_HEIGHT_STATUS,
-	//	point.x - H + D, point.y - H + D + WIN_HEIGHT_STATUS,
-	//	D * 0.25, D * 0.25);
-
-	//setfillcolor(snake_color + 50);
-	//POINT head = getSnakeHeadPosition();
-	//for (POINT point : snake_body)
-	//{
-	//	solidroundrect(point.x * GRID, point.y * GRID + WIN_HEIGHT_STATUS, (point.x + 1) * GRID, (point.y + 1) * GRID + WIN_HEIGHT_STATUS, GRID * 0.25, GRID * 0.25);
-	//}
-	//setfillcolor(snake_color);
-	//solidroundrect(head.x * GRID, head.y * GRID + WIN_HEIGHT_STATUS, (head.x + 1) * GRID, (head.y + 1) * GRID + WIN_HEIGHT_STATUS, GRID * 0.25, GRID * 0.25);
 }
-
 //处理输入
 void Snake::on_input(const ExMessage& msg)
 {
@@ -327,9 +270,7 @@ void Snake::on_input(const ExMessage& msg)
 			is_snake_accelerate = false;
 		}
 	}
-
 }
-
 //bool判断是否可以转向
 bool Snake::canChangeDirection(Direction next_dir)
 {
@@ -363,21 +304,18 @@ bool Snake::canChangeDirection(Direction next_dir)
 	}
 	return true;
 }
-
 //更新方向队列
 void Snake::updateSnakeMoveDirectionDeque(Direction dir)
 {
 	if (!snake_move_direction_deque.empty())
 		if (snake_move_direction_deque.back() == dir)
 			return;
-
 	snake_move_direction_deque.push_back(dir);
 	if (snake_move_direction_deque.size() >= snake_move_direction_deque_maxsize)
 	{
 		snake_move_direction_deque.pop_front();
 	}
 }
-
 //判断是否撞到墙
 bool Snake::isCollisionWall()
 {
@@ -388,7 +326,6 @@ bool Snake::isCollisionWall()
 	}
 	return false;
 }
-
 //判断是否撞到蛇
 bool Snake::isCollosionSnake(std::vector<Snake*> snake_list)
 {
@@ -416,23 +353,8 @@ bool Snake::isCollosionSnake(std::vector<Snake*> snake_list)
 		}
 
 	}
-
 	return false;
 }
-////判断是否撞到自己
-//bool Snake::isCollosionSnake()
-//{
-//	POINT head = getSnakeHeadPosition();
-//	for (int i = 1; i < this->getSnakeLenth(); i++)
-//	{
-//		if (this->getSnakeIndexBodyPosition(i).x == head.x && this->getSnakeIndexBodyPosition(i).y == head.y)
-//		{
-//			return true;
-//		}
-//	}
-//	return false;
-//}
-
 //判断是否撞到食物
 bool Snake::isCollisionFood(Item* food)
 {
@@ -446,43 +368,21 @@ bool Snake::isCollisionFood(Item* food)
 		{
 			return true;
 		}
-
 	}
 	return false;
 }
-
-
 //判断是否撞到障碍物
 bool Snake::isCollisionObstacle()
 {
 	return false;
 }
-
-//判断蛇是否应该死亡
-//bool Snake::isShouldSnakeDead()
-//{
-//	return (isCollisionWall() || isCollosionSnake() || isCollisionObstacle());
-//}
 bool Snake::isShouldSnakeDead(std::vector<Snake*> snake_list)
 {
-	//return false;
-	//return isCollisionWall();
-	//return isCollisionObstacle();
-	//return isCollosionSnake(snake_list);
 	return (isCollisionWall() || isCollisionObstacle() || isCollosionSnake(snake_list));
 }
-
 //蛇是否已经死亡
 bool Snake::isSnakeAlive()
 {
 	return is_snake_alive;
 }
-
 std::deque<POINT> Snake::getSnakeBodyPosition() { return snake_body; }
-
-//蛇进入死亡死亡状态
-//void Snake::snakeEnterDead()
-//{
-//	snake_enter_dead_timer.resart();
-//	is_snake_in_dead = true;
-//}

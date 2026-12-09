@@ -6,12 +6,6 @@
 
 class Item;
 extern Item* food;
-//extern const int WIN_WIDTH; // 窗口宽度  单位像素
-//extern const int WIN_HEIGHT; // 窗口高度  单位像素
-//extern const int GRID; //一个格子的大小  单位像素
-//extern const int WIN_WIDTH_BOARD; //窗口宽度  单位格子
-//extern const int WIN_HEIGHT_BOARD; // 窗口高度  单位格子
-
 
 class Snake
 {
@@ -20,24 +14,17 @@ protected:
 	std::deque<POINT> snake_pre_body;  // 蛇上一步的身体
 	bool is_grow_pending = false; // 登记蛇变长
 	POINT snake_init_pos;  // 蛇的初始位置
-
 	int snake_color = RED;//蛇的颜色，默认RED；
-
 	bool is_snake_alive = true;//蛇的存活状态，默认蛇活着
-
 	Timer snake_Invincibility_timer;//蛇出生无敌时间的计时器
 	bool is_snake_Invincibility = true;//蛇是否无敌
-
 	float snake_speed = 10; // 蛇移动的速度 grid/s
 	bool is_snake_accelerate = false;
-
 	float snake_move_timer = 0; // 蛇的移动计时器
-
 	enum Direction;// 先声明一下
 	Direction snake_move_current_direction = Up; // 蛇移动方向，在构造函数里采用随机的方式进行赋值
 	std::deque<Direction> snake_move_direction_deque; // 方向队列 
 	const int snake_move_direction_deque_maxsize = 6;
-
 	Timer snake_revive_timer;  // 蛇复活计时器
 	bool can_snake_revive = false;  // 蛇是否可以复活，为true则重置蛇的状态
 	bool enable_start_snake_revive_timer = false;  // 是否可以启用蛇复活计时器

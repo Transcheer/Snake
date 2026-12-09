@@ -1,9 +1,7 @@
 #include"snake_2p.h"
-#include<iostream>
 class Item;
 extern Item* food;
 extern std::vector<Snake*> global_snake_list;
-
 void Snake2P::on_input(const ExMessage& msg)
 {
 	if (!is_snake_alive)
@@ -47,5 +45,4 @@ void Snake2P::on_input(const ExMessage& msg)
 			is_snake_accelerate = false;
 		}
 	}
-
 }
