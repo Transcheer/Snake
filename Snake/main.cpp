@@ -11,7 +11,7 @@
 #include<vector>
 #include"common.h"
 #pragma comment(lib,"Winmm.lib")
-//#pragma comment(linker, "/SUBSYSTEM:WINDOWS /ENTRY:mainCRTStartup")
+#pragma comment(linker, "/SUBSYSTEM:WINDOWS /ENTRY:mainCRTStartup")
 std::vector<Snake*> global_snake_list;
 Item* food = nullptr;
 
