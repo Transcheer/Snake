@@ -10,6 +10,7 @@
 #include"timer.h"
 #include<vector>
 #include"common.h"
+#include<mmsystem.h>
 #pragma comment(lib,"Winmm.lib")
 #pragma comment(linker, "/SUBSYSTEM:WINDOWS /ENTRY:mainCRTStartup")
 std::vector<Snake*> global_snake_list;
@@ -40,7 +41,11 @@ int main()
 	scene_manage.set_all_scenes();
 	ExMessage msg;
 	int FPS = 120;
-	mciSendString(_T("play bgm_audio repeat"), NULL, 0, NULL);
+	////mciSendString(_T("play bgm_audio from 0"), NULL, 0, NULL);
+	//mciSendString(_T("play bgm_audio repeat"), NULL, 0, NULL);
+	PlaySound(_T("resource/background_music.wav"), NULL,
+		SND_FILENAME | SND_ASYNC | SND_LOOP);
+
 	BeginBatchDraw();
 	while (scene_manage.is_running())
 	{

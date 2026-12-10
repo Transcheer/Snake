@@ -80,8 +80,10 @@ void Button::on_input(const ExMessage& msg)
 		break;
 	case WM_LBUTTONDOWN:
 		if (inside)
+		{
 			button_status = ButtonStatus::Push;
-		mciSendString(_T("play button_audio from 0"), NULL, 0, NULL);
+			mciSendString(_T("play button_audio from 0"), NULL, 0, NULL);
+		}
 		break;
 	case WM_LBUTTONUP:
 		if (inside && button_status == ButtonStatus::Push)
@@ -107,9 +109,9 @@ bool Button::set_button_image(LPCTSTR idle_path, LPCTSTR hover_path, LPCTSTR pus
 {
 	if (is_button_img_loaded)
 		return true;
-	loadimage(&button_image_idle, idle_path,192,75);
-	loadimage(&button_image_hover, hover_path,192,75);
-	loadimage(&button_image_push, push_path,192,75);
+	loadimage(&button_image_idle, idle_path, 192, 75);
+	loadimage(&button_image_hover, hover_path, 192, 75);
+	loadimage(&button_image_push, push_path, 192, 75);
 	is_button_img_loaded = button_image_idle.getwidth() > 0
 		&& button_image_hover.getwidth() > 0
 		&& button_image_push.getwidth() > 0;
