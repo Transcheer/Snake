@@ -40,7 +40,7 @@ int main()
 	scene_manage.set_all_scenes();
 	ExMessage msg;
 	int FPS = 120;
-	mciSendString(_T("play bgm_audio from 0"), NULL, 0, NULL);
+	mciSendString(_T("play bgm_audio repeat"), NULL, 0, NULL);
 	BeginBatchDraw();
 	while (scene_manage.is_running())
 	{
